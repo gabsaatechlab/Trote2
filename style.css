@@ -1,0 +1,112 @@
+/* Reset geral — remove margens e paddings padrão do navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Centraliza o cartão na tela e define o fundo */
+body {
+  min-height: 100vh; /* Altura da página */
+  display: flex;
+  align-items: center; /* Vertical */ 
+  justify-content: center; /* Horizontal */ 
+  overflow: hidden;
+  background: #ff2200;
+}
+
+/* Camada dos anéis coloridos do fundo */
+.rings {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250vmax;
+  height: 250vmax;
+  z-index: 0;
+}
+
+/* Estilo base de cada anel */
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+/* Tamanho e cor de cada anel */
+.r1  { width: 8%;   height: 8%;   background: #ff2200; }
+.r2  { width: 16%;  height: 16%;  background: #ff6600; }
+.r3  { width: 24%;  height: 24%;  background: #ffcc00; }
+.r4  { width: 33%;  height: 33%;  background: #aaee00; }
+.r5  { width: 42%;  height: 42%;  background: #00ddcc; }
+.r6  { width: 52%;  height: 52%;  background: #0099ff; }
+.r7  { width: 63%;  height: 63%;  background: #aa44ff; }
+.r8  { width: 75%;  height: 75%;  background: #ff0066; }
+.r9  { width: 88%;  height: 88%;  background: #ff4400; }
+.r10 { width: 102%; height: 102%; background: #ff9900; }
+
+/* Cartão central branco */
+.cartao {
+  position: relative;
+  z-index: 10;
+  background: #f5f4f0;
+  border-radius: 20px;
+  padding: 40px 50px 45px;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Foto circular com borda vermelha */
+.avatar-wrapper {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid #d63050;
+  overflow: hidden;
+  margin: 0 auto 24px;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Título */
+.cartao h1 {
+  font-family: 'Georgia', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+/* Parágrafo */
+.cartao p {
+  font-family: 'Georgia', serif;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 28px;
+}
+
+/* Botão */
+.btn {
+  display: inline-block;
+  background: #e05575;
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Georgia', serif;
+  font-weight: 600;
+  padding: 14px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #b8304e;
+}
