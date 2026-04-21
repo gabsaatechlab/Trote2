@@ -1,112 +1,137 @@
-/* Reset geral — remove margens e paddings padrão do navegador */
+:root {
+  --bg: #f5efe7;
+  --surface: rgba(255, 252, 247, 0.96);
+  --text: #1b2732;
+  --muted: #61717c;
+  --brand: #0d6aa5;
+  --brand-dark: #0a4d77;
+  --accent: #c3641b;
+  --line: rgba(27, 39, 50, 0.12);
+  --shadow: 0 18px 44px rgba(27, 39, 50, 0.13);
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+}
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-/* Centraliza o cartão na tela e define o fundo */
 body {
-  min-height: 100vh; /* Altura da página */
-  display: flex;
-  align-items: center; /* Vertical */ 
-  justify-content: center; /* Horizontal */ 
-  overflow: hidden;
-  background: #ff2200;
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(13, 106, 165, 0.14), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(195, 100, 27, 0.12), transparent 28%),
+    linear-gradient(180deg, #f7f2ea, #f1ebe4);
 }
 
-/* Camada dos anéis coloridos do fundo */
-.rings {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 250vmax;
-  height: 250vmax;
-  z-index: 0;
+.page {
+  min-height: 100vh;
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 26px 0;
 }
 
-/* Estilo base de cada anel */
-.ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-}
-
-/* Tamanho e cor de cada anel */
-.r1  { width: 8%;   height: 8%;   background: #ff2200; }
-.r2  { width: 16%;  height: 16%;  background: #ff6600; }
-.r3  { width: 24%;  height: 24%;  background: #ffcc00; }
-.r4  { width: 33%;  height: 33%;  background: #aaee00; }
-.r5  { width: 42%;  height: 42%;  background: #00ddcc; }
-.r6  { width: 52%;  height: 52%;  background: #0099ff; }
-.r7  { width: 63%;  height: 63%;  background: #aa44ff; }
-.r8  { width: 75%;  height: 75%;  background: #ff0066; }
-.r9  { width: 88%;  height: 88%;  background: #ff4400; }
-.r10 { width: 102%; height: 102%; background: #ff9900; }
-
-/* Cartão central branco */
-.cartao {
-  position: relative;
-  z-index: 10;
-  background: #f5f4f0;
-  border-radius: 20px;
-  padding: 40px 50px 45px;
-  width: 340px;
-  text-align: center;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
-}
-
-/* Foto circular com borda vermelha */
-.avatar-wrapper {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  border: 4px solid #d63050;
-  overflow: hidden;
-  margin: 0 auto 24px;
-}
-
-.avatar-wrapper img {
+.card {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 34px;
 }
 
-/* Título */
-.cartao h1 {
-  font-family: 'Georgia', serif;
-  font-size: 2rem;
+.eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(13, 106, 165, 0.1);
+  color: var(--brand-dark);
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #1a1a2e;
-  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-/* Parágrafo */
-.cartao p {
-  font-family: 'Georgia', serif;
-  font-size: 1rem;
-  color: #333;
-  margin-bottom: 28px;
+.card h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 1.02;
 }
 
-/* Botão */
-.btn {
-  display: inline-block;
-  background: #e05575;
-  color: #fff;
-  font-size: 1rem;
-  font-family: 'Georgia', serif;
-  font-weight: 600;
-  padding: 14px 36px;
-  border-radius: 8px;
+.subtitle,
+.info-box p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.subtitle {
+  max-width: 60ch;
+  font-size: 1.05rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.info-box {
+  background: #fffdfa;
+  border: 1px solid rgba(27, 39, 50, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.info-box h2 {
+  margin: 0 0 10px;
+  font-size: 1.26rem;
+}
+
+.info-box p {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 999px;
   text-decoration: none;
-  transition: background 0.2s;
+  font-weight: 700;
 }
 
-.btn:hover {
-  background: #b8304e;
+.button-primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: #fff;
+}
+
+.button-secondary {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid rgba(13, 106, 165, 0.18);
+}
+
+@media (max-width: 760px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+  }
 }
