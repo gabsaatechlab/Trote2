@@ -1,4 +1,4 @@
-# Trote2
+# Meu cartão de autoapresentação
 
 Este repositório foi reorganizado como uma página de apresentação profissional simples, com foco em clareza visual e posicionamento pessoal.
 
